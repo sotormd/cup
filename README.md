@@ -1,10 +1,11 @@
 # cup
 
-dead-simple stupid file encryption
+dead-simple stupid password-based file encryption with XChaCha20Poly1305 and
+Argon2id
 
 # usage
 
-example usage with a compressed archive
+###### example usage with a compressed archive
 
 encryption
 
