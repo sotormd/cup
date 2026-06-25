@@ -108,10 +108,10 @@ fn decrypt(key: &[u8; 32], ciphertext: &[u8]) -> Result<Vec<u8>, chacha20poly130
 
 fn main() {
     let verb = match env::args().nth(1).as_deref() {
-        Some("e") => "e",
-        Some("d") => "d",
+        Some("encrypt") => "encrypt",
+        Some("decrypt") => "decrypt",
         _ => {
-            eprintln!("Usage: cup <e|d>");
+            eprintln!("Usage: cup <encrypt|decrypt>");
             return;
         }
     };
@@ -126,7 +126,7 @@ fn main() {
     };
 
     let mut output = Vec::new();
-    if verb == "e" {
+    if verb == "encrypt" {
         let mut pw = match read_password_twice() {
             Ok(v) => v,
             Err(e) => {
@@ -166,7 +166,7 @@ fn main() {
         output = Vec::with_capacity(32 + cipher_output.len());
         output.extend_from_slice(&salt);
         output.extend_from_slice(&cipher_output);
-    } else if verb == "d" {
+    } else if verb == "decrypt" {
         if input.len() < 32 + 24 {
             eprintln!("Error: (while decrypting) plaintext size too small");
             return;

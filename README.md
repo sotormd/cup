@@ -10,11 +10,11 @@ Argon2id
 encryption
 
 ```bash
-tar -cf - /path/to/dir | zstd -q | nix run github:sotormd/cup -- e > /path/to/cup
+tar -cf - /path/to/dir | zstd -q | nix run github:sotormd/cup -- encrypt > /path/to/cup
 ```
 
 decryption
 
 ```bash
-< /path/to/cup nix run github:sotormd/cup -- d | zstd -d | tar -xf -
+< /path/to/cup nix run github:sotormd/cup -- decrypt | zstd -d | tar -xf -
 ```
